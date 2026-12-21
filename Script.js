@@ -3,13 +3,17 @@ const SHOP_PHONE = "917092660026"; // WhatsApp number with country code 91
 const OPEN_HOUR = 9;               // Shop opens at 9 AM
 const CLOSE_HOUR = 20;             // Shop closes at 8 PM (24 hour format)
 
+
+
+// alert("Welcome TO DSK Agency")
+
 // ================= SECURITY AND IT SOLUTIONS (from the logo) =================
 const solutions = [
-  { name: "CCTV Surveillance",      icon: "📹", text: "Cameras and recorders for home, shop and school." },
-  { name: "Network Solutions",      icon: "🌐", text: "LAN, Wi-Fi and switch set-up." },
-  { name: "Security Systems",       icon: "🛡️", text: "Complete security set-up for your place." },
-  { name: "IT Solutions",           icon: "🖥️", text: "Computer, network and IT support." },
-  { name: "Installation & Support", icon: "🔧", text: "Neat fitting and 24 x 7 support." }
+  { name: "CCTV Surveillance",      icon: "📹", text: "Cameras and recorders for home, shop and school.", image: "./images/solutions/cctv-surveillance.jpg", fit: "cover" },
+  { name: "Network Solutions",      icon: "🌐", text: "LAN, Wi-Fi and switch set-up.", image: "./images/solutions/network-solutions.jpg", fit: "cover" },
+  { name: "Security Systems",       icon: "🛡️", text: "Complete security set-up for your place.", image: "./images/solutions/security-systems.jpg", fit: "cover" },
+  { name: "IT Solutions",           icon: "🖥️", text: "Computer, network and IT support.", image: "./images/solutions/it-solutions.jpg", fit: "cover" },
+  { name: "Installation & Support", icon: "🔧", text: "Neat fitting and 24 x 7 support.", image: "./images/solutions/installation-support.jpg", fit: "cover" }
 ];
 
 // ================= CCTV BRANDS =================
@@ -19,84 +23,85 @@ const cctvBrands = [
   {name: "@jhua",text:"CCTV cameras and DVR/NVR"},
   {name: "HI-FOCUS",text:"CCTV cameras and DVR/NVR"},
   {name: "UVISION ",text:"CCTV cameras and DVR/NVR"},
+  {name: "Bosch ",text:"CCTV cameras and DVR/NVR"},
 ];
 
 // ================= SERVICES =================
 // type must match data-filter names in index.html
 const services = [
   // ---- CCTV ----
-  { name: "CCTV Camera Fitting", type: "cctv",   icon: "📹", text: "CP Plus and Hikvision dome,@jhua ,bullet, PTZ, IP and Wi-Fi cameras." },
-  { name: "DVR / NVR Set-up",    type: "cctv",   icon: "🖥️", text: "Recorder, hard disk and mobile phone viewing set-up." },
-  { name: "Night Vision Camera", type: "cctv",   icon: "🌙", text: "Clear video at night for shops, schools and homes." },
+  { name: "CCTV Camera Fitting", type: "cctv",   icon: "📹", text: "CP Plus and Hikvision dome,@jhua ,bullet, PTZ, IP and Wi-Fi cameras.", image: "./images/services/cctv-fitting.jpg", fit: "cover" },
+  { name: "DVR / NVR Set-up",    type: "cctv",   icon: "🖥️", text: "Recorder, hard disk and mobile phone viewing set-up.", image: "./images/services/dvr-nvr-setup.jpg", fit: "cover" },
+  { name: "Night Vision Camera", type: "cctv",   icon: "🌙", text: "Clear video at night for shops, schools and homes.", image: "./images/services/night-vision-camera.jpg", fit: "cover" },
   // ---- Network / IT ----
-  { name: "Network Solutions",   type: "it",     icon: "🌐", text: "LAN, Wi-Fi, switch and router set-up." },
-  { name: "IT Solutions",        type: "it",     icon: "🖥️", text: "Computer and network support for shops and offices." },
+  { name: "Network Solutions",   type: "it",     icon: "🌐", text: "LAN, Wi-Fi, switch and router set-up.", image: "./images/services/network-solutions.jpg", fit: "cover" },
+  { name: "IT Solutions",        type: "it",     icon: "🖥️", text: "Computer and network support for shops and offices.", image: "./images/services/it-solutions.jpg", fit: "cover" },
   // ---- Dish / DTH ----
-  { name: "New DTH Connection",  type: "dish",   icon: "📡", text: " Dish TV, d2h new connection." },
-  { name: "DTH Recharge Help",   type: "dish",   icon: "💳", text: "Recharge and channel pack help for all DTH brands." },
-  { name: "Set-Top Box",         type: "dish",   icon: "📦", text: "SD, HD and recording set-top boxes available." },
-  { name: "Extra Connection",    type: "dish",   icon: "📺", text: "Second TV connection and multi-room set-up." },
+  { name: "New DTH Connection",  type: "dish",   icon: "📡", text: " Dish TV, d2h new connection.", image: "./images/services/new-dth-connection.jpg", fit: "contain" },
+  { name: "DTH Recharge Help",   type: "dish",   icon: "💳", text: "Recharge and channel pack help for all DTH brands.", image: "./images/services/dth-recharge-help.jpg", fit: "contain" },
+  { name: "Set-Top Box",         type: "dish",   icon: "📦", text: "SD, HD and recording set-top boxes available.", image: "./images/services/set-top-box.jpg", fit: "cover" },
+  { name: "Extra Connection",    type: "dish",   icon: "📺", text: "Second TV connection and multi-room set-up.", image: "./images/services/extra-connection.jpg", fit: "cover" },
   // ---- LED TV ----
-  { name: "LED TV Sales",        type: "tv",     icon: "📺", text: "All brands LED TV at low price." },
-  { name: "TV Wall Mounting",    type: "tv",     icon: "🏠", text: "Home and shop TV fitting with neat wiring." },
+  { name: "LED TV Sales",        type: "tv",     icon: "📺", text: "All brands LED TV at low price.", image: "./images/services/led-tv-sales.jpg", fit: "cover" },
+  { name: "TV Wall Mounting",    type: "tv",     icon: "🏠", text: "Home and shop TV fitting with neat wiring.", image: "./images/services/tv-wall-mounting.jpg", fit: "contain" },
   // ---- Jio ----
-  { name: "Jio Fiber Broadband", type: "jio",    icon: "🌐", text: "New Jio Fiber connection and router set-up." },
-  { name: "Jio Set-Top Box",     type: "jio",    icon: "📦", text: "Jio Fiber set-top box and Jio TV set-up." },
-  { name: "Jio SIM",             type: "jio",    icon: "📱", text: "New Jio SIM activation and porting help." },
-  { name: "Jio Recharge (Prepaid & Postpaid)", text: "Quick Jio prepaid recharge and postpaid bill payment.", type: "jio", icon: "💳" },
-{ name: "Jio MNP (Port to Jio)", text: "Switch your number to Jio with MNP. New SIM connection, prepaid or postpaid.", type: "jio", icon: "🔄" },
+  { name: "Jio Fiber Broadband", type: "jio",    icon: "🌐", text: "New Jio Fiber connection and router set-up.", image: "./images/services/jio-fiber-broadband.webp", fit: "contain" },
+  { name: "Jio Set-Top Box",     type: "jio",    icon: "📦", text: "Jio Fiber set-top box and Jio TV set-up.", image: "./images/services/jio-set-top-box.webp", fit: "contain" },
+  { name: "Jio SIM",             type: "jio",    icon: "📱", text: "New Jio SIM activation and porting help.", image: "./images/services/jio-sim.jpg", fit: "cover" },
+  { name: "Jio Recharge (Prepaid & Postpaid)", text: "Quick Jio prepaid recharge and postpaid bill payment.", type: "jio", icon: "💳", image: "./images/services/jio-recharge.jpg", fit: "cover" },
+{ name: "Jio MNP (Port to Jio)", text: "Switch your number to Jio with MNP. New SIM connection, prepaid or postpaid.", type: "jio", icon: "🔄", image: "./images/services/jio-mnp.jpg", fit: "cover" },
   // ---- Repair and refitting ----
-  { name: "Refitting",           type: "repair", icon: "🔁", text: "Changing house? We remove and refit your dish, CCTV and TV." },
-  { name: "Dish Repair",         type: "repair", icon: "🔧", text: "No signal, no picture and channel problems solved." },
-  { name: "CCTV Repair",         type: "repair", icon: "🛠️", text: "Camera not working, DVR problem and cable fault." },
-  { name: "Jio Fault Support",   type: "repair", icon: "📶", text: "Slow or no internet problem checked and fixed." },
+  { name: "Refitting",           type: "repair", icon: "🔁", text: "Changing house? We remove and refit your dish, CCTV and TV.", image: "./images/services/refitting.jpg", fit: "cover" },
+  { name: "Dish Repair",         type: "repair", icon: "🔧", text: "No signal, no picture and channel problems solved.", image: "./images/services/dish-repair.jpg", fit: "cover" },
+  { name: "CCTV Repair",         type: "repair", icon: "🛠️", text: "Camera not working, DVR problem and cable fault.", image: "./images/services/cctv-repair.jpg", fit: "cover" },
+  { name: "Jio Fault Support",   type: "repair", icon: "📶", text: "Slow or no internet problem checked and fixed.", image: "./images/services/jio-fault-support.jpg", fit: "cover" },
   // ---- 24x7 care ----
-  { name: "24 x 7 Customer Care", type: "care",  icon: "🕒", text: "Call any time for fault and support." }
+  { name: "24 x 7 Customer Care", type: "care",  icon: "🕒", text: "Call any time for fault and support.", image: "./images/services/customer-care.jpg", fit: "cover" }
 ];
 
 // ================= PRODUCTS AND ACCESSORIES =================
 // type: cable, cctv, dish, jio, remote, accessory
 const products = [
   // ---- Cables ----
-  { name: "RG-6 Coaxial Cable",      type: "cable",     icon: "🔌" },
-  { name: "Orient Cables",           type: "cable",     icon: "🔌" },
-  { name: "AV Cables",               type: "cable",     icon: "🔌" },
-  { name: "HDMI Cables",             type: "cable",     icon: "🔌" },
-  { name: "LAN / Ethernet Cables",   type: "cable",     icon: "🌐" },
-  { name: "Thin Fiber-Optic Cables", type: "cable",     icon: "💡" },
-  { name: "Cat 6 cable",      type: "cable", icon: "🌐" },
-   { name: "3+1 CCTV cable",   type: "cable", icon: "📹" },
+  { name: "RG-6 Coaxial Cable",      type: "cable",     icon: "🔌", image: "./images/products/rg6-coaxial-cable.jpg", fit: "cover" },
+  { name: "Orient Cables",           type: "cable",     icon: "🔌", image: "./images/products/orient-cables.jpg",     fit: "contain" },
+  { name: "AV Cables",               type: "cable",     icon: "🔌", image: "./images/products/av-cables.jpg",         fit: "contain" },
+  { name: "HDMI Cables",             type: "cable",     icon: "🔌", image: "./images/products/hdmi-cables.jpg",       fit: "cover" },
+  { name: "LAN / Ethernet Cables",   type: "cable",     icon: "🌐", image: "./images/products/lan-ethernet-cables.jpg", fit: "cover" },
+  { name: "Thin Fiber-Optic Cables", type: "cable",     icon: "💡", image: "./images/products/fiber-optic-cables.jpg",  fit: "cover" },
+  { name: "Cat 6 cable",      type: "cable", icon: "🌐", image: "./images/products/cat6-cable.jpg",        fit: "cover" },
+   { name: "3+1 CCTV cable",   type: "cable", icon: "📹", image: "./images/products/cctv-3plus1-cable.jpg", fit: "cover" },
   // ---- CCTV ----
-  { name: "CP Plus Cameras",         type: "cctv",      icon: "📹" },
-  { name: "Hikvision Cameras",       type: "cctv",      icon: "📹" },
-  { name: "@jhua",       type: "cctv",      icon: "📹" },
-  { name: "DVR / NVR Recorders",     type: "cctv",      icon: "🖥️" },
-  { name: "Hard Disk",     type: "cctv",      icon: " 🖥️ " },
+  { name: "CP Plus Cameras",         type: "cctv",      icon: "📹", image: "./images/products/cp-plus-cameras.jpg",   fit: "contain" },
+  { name: "Hikvision Cameras",       type: "cctv",      icon: "📹", image: "./images/products/hikvision-cameras.png", fit: "contain" },
+  { name: "@jhua",       type: "cctv",      icon: "📹", image: "./images/products/dahua-cameras.jpg",     fit: "cover" },
+  { name: "DVR / NVR Recorders",     type: "cctv",      icon: "🖥️", image: "./images/products/dvr-nvr-recorders.png", fit: "contain" },
+  { name: "Hard Disk",     type: "cctv",      icon: " 🖥️ ", image: "./images/products/surveillance-hard-disk.png", fit: "contain" },
   
   // ---- Dish / DTH ----
-  { name: "Satellite Dish",          type: "dish",      icon: "📡" },
-  { name: "LNB Units",               type: "dish",      icon: "📡" },
-  { name: "SD Set-Top Box",          type: "dish",      icon: "📦" },
-  { name: "HD Set-Top Box",          type: "dish",      icon: "📦" },
-  { name: "Recording (PVR) Set-Top Box", type: "dish",  icon: "📦" },
+  { name: "Satellite Dish",          type: "dish",      icon: "📡", image: "./images/products/dish-tv-antenna.png",   fit: "contain" },
+  { name: "LNB Units",               type: "dish",      icon: "📡", image: "./images/products/lnb-units.jpg",         fit: "cover" },
+  { name: "SD Set-Top Box",          type: "dish",      icon: "📦", image: "./images/products/sd-set-top-box.jpg",    fit: "contain" },
+  { name: "HD Set-Top Box",          type: "dish",      icon: "📦", image: "./images/products/hd-set-top-box.jpg",    fit: "contain" },
+  { name: "Recording (PVR) Set-Top Box", type: "dish",  icon: "📦", image: "./images/products/pvr-set-top-box.jpg",   fit: "contain" },
 
   // ---- Jio ----
-  { name: "Jio Fiber Broadband", desc: "New Jio Fiber connection and router set-up.", type: "jio", icon: "🌐" },
-{ name: "Jio Set-Top Box", desc: "Jio Fiber set-top box and Jio TV set-up.", type: "jio", icon: "📦" },
-{ name: "Jio WiFi Router / Gateway (ONT)", type: "jio", icon: "📶" },
-{ name: "Jio SIM / MNP Recharges(Prepaid & Postpaid)", desc: "New Jio prepaid and postpaid SIM activation and porting help.", type: "jio", icon: "📱" },
+  { name: "Jio Fiber Broadband", desc: "New Jio Fiber connection and router set-up.", type: "jio", icon: "🌐", image: "./images/products/jio-wifi-router.webp", fit: "cover" },
+{ name: "Jio Set-Top Box", desc: "Jio Fiber set-top box and Jio TV set-up.", type: "jio", icon: "📦", image: "./images/products/jio-set-top-box.webp", fit: "contain" },
+{ name: "Jio WiFi Router / Gateway (ONT)", type: "jio", icon: "📶", image: "./images/products/jio-ax6000.jpg", fit: "contain" },
+{ name: "Jio SIM / MNP Recharges(Prepaid & Postpaid)", desc: "New Jio prepaid and postpaid SIM activation and porting help.", type: "jio", icon: "📱", image: "./images/products/jio-sim-card.png", fit: "contain" },
 
 
   // ---- Remotes ----
-  { name: "Dish TV Remote ", type: "remote",   icon: "🎛️" },
-  { name: "Jio Fiber Remote",         type: "remote",   icon: "🎛️" },
+  { name: "Dish TV Remote ", type: "remote",   icon: "🎛️", image: "./images/products/dish-tv-remote.jpg",   fit: "contain" },
+  { name: "Jio Fiber Remote",         type: "remote",   icon: "🎛️", image: "./images/products/jio-fiber-remote.jpg", fit: "contain" },
   // ---- Accessories ----
-  { name: "F-type Connector",        type: "accessory", icon: "🔩" },
-  { name: "Wall Clips",              type: "accessory", icon: "📎" },
-  { name: "Cable Nails",             type: "accessory", icon: "📌" },
-  { name: "Power Adapters",          type: "accessory", icon: "🔋" },
-  { name: "BNC connector with DC pin", type: "accessory", icon: "🔌" },
-  { name: "Video balun", type: "accessory", icon: "🔁" }
+  { name: "F-type Connector",        type: "accessory", icon: "🔩", image: "./images/products/f-type-connector.jpg", fit: "cover" },
+  { name: "Wall Clips",              type: "accessory", icon: "📎", image: "./images/products/wall-clips.jpg",       fit: "contain" },
+  { name: "Cable Nails",             type: "accessory", icon: "📌", image: "./images/products/cable-nails.jpg",      fit: "contain" },
+  { name: "Power Adapters",          type: "accessory", icon: "🔋", image: "./images/products/power-adapters.jpg",   fit: "contain" },
+  { name: "BNC connector with DC pin", type: "accessory", icon: "🔌", image: "./images/products/bnc-dc-connector.jpg", fit: "contain" },
+  { name: "Video balun", type: "accessory", icon: "🔁", image: "./images/products/video-balun.jpg", fit: "contain" }
 
 ];
 
@@ -113,7 +118,7 @@ const jioMaterials = [
 
 // ================= DTH BRANDS =================
 const brands = [
-{ name: "Dish TV",              icon: "📡" }
+{ name: "Dish TV",              icon: "📡", image: "./images/brands/dish-tv.png", fit: "contain" }
 ];
 
 // ================= CAMERA TYPES =================
@@ -144,15 +149,15 @@ const dishTypes = [
 
 // ================= PLACES WE SERVE =================
 const places = [
-  { name: "Homes",           icon: "🏠", text: "TV, dish, Wi-Fi, CCTV" },
-  { name: "Shops",           icon: "🏪", text: "CCTV and internet" },
-  { name: "Schools",         icon: "🏫", text: "Multi-camera security" },
-  { name: "Colleges",        icon: "🎓", text: "Campus CCTV and network" },
-  { name: "Hospitals",       icon: "🏥", text: "CCTV, TV and Wi-Fi" },
-  { name: "Offices",         icon: "🏢", text: "Network and CCTV" },
-  { name: "Hotels & Lodges", icon: "🏨", text: "Room TV and Wi-Fi" },
-  { name: "Factories",       icon: "🏭", text: "Security cameras" },
-  { name: "Other Places",    icon: "🌍", text: "Other places are also available, contact us" }
+  { name: "Homes",           icon: "🏠", text: "TV, dish, Wi-Fi, CCTV", image: "./images/places/homes.jpg", fit: "cover" },
+  { name: "Shops",           icon: "🏪", text: "CCTV and internet", image: "./images/places/shops.jpg", fit: "cover" },
+  { name: "Schools",         icon: "🏫", text: "Multi-camera security", image: "./images/places/schools.jpg", fit: "cover" },
+  { name: "Colleges",        icon: "🎓", text: "Campus CCTV and network", image: "./images/places/colleges.jpg", fit: "cover" },
+  { name: "Hospitals",       icon: "🏥", text: "CCTV, TV and Wi-Fi", image: "./images/places/hospitals.jpg", fit: "cover" },
+  { name: "Offices",         icon: "🏢", text: "Network and CCTV", image: "./images/places/offices.jpg", fit: "cover" },
+  { name: "Hotels & Lodges", icon: "🏨", text: "Room TV and Wi-Fi", image: "./images/places/hotels.jpg", fit: "cover" },
+  { name: "Factories",       icon: "🏭", text: "Security cameras", image: "./images/places/factories.jpg", fit: "cover" },
+  { name: "Other Places",    icon: "🌍", text: "Other places are also available, contact us", image: "./images/places/other-places.jpg", fit: "cover" }
 ];
 
 // ================= HELPER: make a WhatsApp link =================
@@ -160,42 +165,76 @@ function waLink(text) {
   return "https://wa.me/" + SHOP_PHONE + "?text=" + encodeURIComponent(text);
 }
 
+// ================= HELPER: make a responsive card image with fallback =================
+function cardImageHtml(item) {
+  const safeAlt = item.name.trim().replace(/"/g, "&quot;");
+  const fitClass = item.fit === "cover" ? " fit-cover" : " fit-contain";
+  return (
+    '<div class="media-img-wrap' + fitClass + '">' +
+      '<img src="' + item.image + '" alt="' + safeAlt + '" class="media-img" loading="lazy" decoding="async" ' +
+        'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' +
+      '<div class="icon media-fallback" aria-hidden="true">' + item.icon + '</div>' +
+    '</div>'
+  );
+}
+
+// ================= TRANSLATION HELPERS (safe fallback to English) =================
+function trKey(key, fallback) {
+  return (window.DSK_I18N && window.DSK_I18N.t) ? window.DSK_I18N.t(key) : fallback;
+}
+function trText(str) {
+  return (window.DSK_I18N && window.DSK_I18N.text) ? window.DSK_I18N.text(str) : str;
+}
+
+// Track currently active filters across language switches
+let activeServiceFilter = "all";
+let activeProductFilter = "all";
+
 // ================= SHOW SECURITY AND IT SOLUTIONS =================
 const solutionList = document.getElementById("solutionList");
-solutions.forEach(function (s) {
-  solutionList.innerHTML +=
-    '<div class="card dark">' +
-      '<div class="icon">' + s.icon + '</div>' +
-      '<h3>' + s.name + '</h3>' +
-      '<p>' + s.text + '</p>' +
-      '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, I need " + s.name) + '">Enquire →</a>' +
-    '</div>';
-});
+function renderSolutions() {
+  solutionList.innerHTML = "";
+  solutions.forEach(function (s) {
+    solutionList.innerHTML +=
+      '<div class="card dark media-card">' +
+        cardImageHtml(s) +
+        '<h3>' + trText(s.name) + '</h3>' +
+        '<p>' + trText(s.text) + '</p>' +
+        '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, I need " + s.name) + '">' + trKey("enquire", "Enquire →") + '</a>' +
+      '</div>';
+  });
+}
+renderSolutions();
 
 // ================= SHOW CCTV BRANDS =================
 const cctvBrandList = document.getElementById("cctvBrandList");
-cctvBrands.forEach(function (b) {
-  cctvBrandList.innerHTML +=
-    '<div class="card brand">' +
-      '<h3>' + b.name + '</h3>' +
-      '<p>' + b.text + '</p>' +
-      '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, I need " + b.name + " camera") + '">Enquire →</a>' +
-    '</div>';
-});
+function renderCctvBrands() {
+  cctvBrandList.innerHTML = "";
+  cctvBrands.forEach(function (b) {
+    cctvBrandList.innerHTML +=
+      '<div class="card brand">' +
+        '<h3>' + b.name + '</h3>' +
+        '<p>' + trText(b.text) + '</p>' +
+        '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, I need " + b.name + " camera") + '">' + trKey("enquire", "Enquire →") + '</a>' +
+      '</div>';
+  });
+}
+renderCctvBrands();
 
 // ================= SHOW SERVICES =================
 const serviceList = document.getElementById("serviceList");
 
 function showServices(filter) {
+  activeServiceFilter = filter;
   serviceList.innerHTML = "";                       // clear old cards
   services.forEach(function (s) {                   // go through each service
     if (filter === "all" || s.type === filter) {    // show if "All" or type matches
       serviceList.innerHTML +=
-        '<article class="card">' +
-          '<div class="icon">' + s.icon + '</div>' +
-          '<h3>' + s.name + '</h3>' +
-          '<p>' + s.text + '</p>' +
-          '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, I need " + s.name) + '">Enquire →</a>' +
+        '<article class="card media-card">' +
+          cardImageHtml(s) +
+          '<h3>' + trText(s.name) + '</h3>' +
+          '<p>' + trText(s.text) + '</p>' +
+          '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, I need " + s.name) + '">' + trKey("enquire", "Enquire →") + '</a>' +
         '</article>';
     }
   });
@@ -216,14 +255,23 @@ filterButtons.forEach(function (btn) {
 const productList = document.getElementById("productList");
 
 function showProducts(filter) {
+  activeProductFilter = filter;
   productList.innerHTML = "";
   products.forEach(function (p) {
     if (filter === "all" || p.type === filter) {
+      const safeAlt = p.name.trim().replace(/"/g, "&quot;");
+      const fitClass = p.fit === "cover" ? " fit-cover" : " fit-contain";
+      const descHtml = p.desc ? '<p class="product-desc">' + trText(p.desc) + '</p>' : '';
       productList.innerHTML +=
-        '<div class="card">' +
-          '<div class="icon">' + p.icon + '</div>' +
+        '<div class="card product-card">' +
+          '<div class="product-img-wrap' + fitClass + '">' +
+            '<img src="' + p.image + '" alt="' + safeAlt + '" class="product-img" loading="lazy" decoding="async" ' +
+              'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' +
+            '<div class="icon product-fallback" aria-hidden="true">' + p.icon + '</div>' +
+          '</div>' +
           '<h3>' + p.name + '</h3>' +
-          '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, what is the price of " + p.name + "?") + '">Ask Price →</a>' +
+          descHtml +
+          '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, what is the price of " + p.name + "?") + '">' + trKey("askPrice", "Ask Price →") + '</a>' +
         '</div>';
     }
   });
@@ -242,36 +290,48 @@ productButtons.forEach(function (btn) {
 
 // ================= SHOW DTH BRANDS =================
 const brandList = document.getElementById("brandList");
-brands.forEach(function (b) {
-  brandList.innerHTML +=
-    '<div class="card">' +
-      '<div class="icon">' + b.icon + '</div>' +
-      '<h3>' + b.name + '</h3>' +
-      '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, I need " + b.name + " connection") + '">Enquire →</a>' +
-    '</div>';
-});
+function renderBrands() {
+  brandList.innerHTML = "";
+  brands.forEach(function (b) {
+    brandList.innerHTML +=
+      '<div class="card media-card">' +
+        cardImageHtml(b) +
+        '<h3>' + b.name + '</h3>' +
+        '<a class="enq" target="_blank" href="' + waLink("Hi DSK Agency, I need " + b.name + " connection") + '">' + trKey("enquire", "Enquire →") + '</a>' +
+      '</div>';
+  });
+}
+renderBrands();
 
 // ================= SHOW LISTS (camera, dish, Jio materials) =================
 function fillList(id, items) {
   const list = document.getElementById(id);   // find the <ul>
+  list.innerHTML = "";
   items.forEach(function (item) {
-    list.innerHTML += "<li>" + item + "</li>"; // add one <li> per item
+    list.innerHTML += "<li>" + trText(item) + "</li>"; // add one <li> per item
   });
 }
-fillList("cameraTypes", cameraTypes);
-fillList("dishTypes", dishTypes);
-fillList("jioMaterials", jioMaterials);
+function renderAllLists() {
+  fillList("cameraTypes", cameraTypes);
+  fillList("dishTypes", dishTypes);
+  fillList("jioMaterials", jioMaterials);
+}
+renderAllLists();
 
 // ================= SHOW PLACES =================
 const placeList = document.getElementById("placeList");
-places.forEach(function (p) {
-  placeList.innerHTML +=
-    '<div class="card">' +
-      '<div class="icon">' + p.icon + '</div>' +
-      '<h3>' + p.name + '</h3>' +
-      '<p>' + p.text + '</p>' +
-    '</div>';
-});
+function renderPlaces() {
+  placeList.innerHTML = "";
+  places.forEach(function (p) {
+    placeList.innerHTML +=
+      '<div class="card media-card">' +
+        cardImageHtml(p) +
+        '<h3>' + trText(p.name) + '</h3>' +
+        '<p>' + trText(p.text) + '</p>' +
+      '</div>';
+  });
+}
+renderPlaces();
 
 // ================= MOBILE MENU =================
 const menuBtn = document.getElementById("menuBtn");
@@ -293,16 +353,29 @@ function checkShopStatus() {
   const status = document.getElementById("openStatus");
 
   if (hour >= OPEN_HOUR && hour < CLOSE_HOUR) {
-    status.textContent = "🟢 Shop is Open now";
+    status.textContent = trKey("statusOpen", "🟢 Shop is Open now");
     status.className = "status open";
   } else {
-    status.textContent = "🔴 Shop is Closed now, but 24 x 7 customer care is available";
+    status.textContent = trKey("statusClosed", "🔴 Shop is Closed now, but 24 x 7 customer care is available");
     status.className = "status closed";
   }
 }
 checkShopStatus();
 
-document.getElementById("hoursText").textContent = "9:00 AM - 8:00 PM (change to real timing)";
+document.getElementById("hoursText").textContent = trKey("hoursText", "9:00 AM - 8:00 PM");
+
+// Re-render all dynamic sections when user changes language
+window.addEventListener("dsk:langchange", function () {
+  renderSolutions();
+  renderCctvBrands();
+  showServices(activeServiceFilter);
+  showProducts(activeProductFilter);
+  renderBrands();
+  renderAllLists();
+  renderPlaces();
+  checkShopStatus();
+  document.getElementById("hoursText").textContent = trKey("hoursText", "9:00 AM - 8:00 PM");
+});
 
 // // ================= ENQUIRY FORM -> WHATSAPP =================
 // const form = document.getElementById("enquiryForm");
@@ -361,13 +434,12 @@ form.addEventListener("submit", function (e) {
   const msg = document.getElementById("msg").value.trim();
 
   if (name === "") {
-    formError.textContent = "Please enter your name.";
+    formError.textContent = trKey("errName", "Please enter your name.");
     return;
   }
 
   if (!/^[0-9]{10}$/.test(phone)) {
-    formError.textContent =
-      "Please enter a valid 10 digit mobile number.";
+    formError.textContent = trKey("errPhone", "Please enter a valid 10 digit mobile number.");
     return;
   }
 
