@@ -525,13 +525,24 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // ================= BACK TO TOP =================
 const topBtn = document.getElementById("topBtn");
 
-window.addEventListener("scroll", function () {
-  topBtn.style.display = window.scrollY > 400 ? "block" : "none"; // show after 400px scroll
-});
+function updateTopButton() {
+  if (!topBtn) return;
+  const scrollPos =
+    window.scrollY ||
+    window.pageYOffset ||
+    document.documentElement.scrollTop ||
+    document.body.scrollTop ||
+    0;
+  topBtn.classList.toggle("show", scrollPos > 300);
+}
 
-topBtn.addEventListener("click", function () {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+if (topBtn) {
+  window.addEventListener("scroll", updateTopButton, { passive: true });
+  updateTopButton();
+  topBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
 
 // ===== DSK FUTURISTIC MOTION PACK v2: reveal every page section =====
 document.documentElement.classList.add('fx-ready');

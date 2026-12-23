@@ -90,13 +90,16 @@
 }
 
 html{
-  scroll-behavior:smooth
+  scroll-behavior:smooth;
+  overflow-x:clip;
+  overflow-y:auto
 }
 body{
   font-family:Arial,Helvetica,sans-serif;
   color:var(--dark);
   line-height:1.6;
-  overflow-x:hidden
+  overflow-x:clip;
+  min-height:100vh
 }
 a{
   color:inherit;
@@ -1011,9 +1014,21 @@ h2{
   background:var(--blue);
   color:#fff;
   font-size:1.4rem;
-  cursor:pointer;
+  line-height:1;
   display:none;
-  z-index:60
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+  transition:transform .2s ease,opacity .2s ease,background .2s ease;
+  z-index:65
+}
+.top-btn.show{
+  display:flex
+}
+.top-btn:hover{
+  transform:translateY(-3px);
+  background:#2438b8
 }
 
 /* ---------- Tablet ---------- */
@@ -1038,7 +1053,11 @@ h2{
     padding:16px
   }
   .menu.show{
-    display:flex
+    display:flex;
+    max-height:calc(100vh - 72px);
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    box-shadow:0 12px 28px rgba(0,0,0,.35)
   }
   .grid,.grid.two,.grid.four,.grid.five,.two-col,.steps{
     grid-template-columns:1fr
