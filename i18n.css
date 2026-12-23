@@ -1,13 +1,25 @@
 /* ===== DSK Agency Multi-Language System Styles (i18n.css) ===== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap');
 
 /* Typography tailored to each supported script */
-html[lang="en"] body { font-family: "Inter", Arial, Helvetica, sans-serif; }
+html[lang="en"] body,
+html[lang="es"] body,
+html[lang="fr"] body,
+html[lang="de"] body { font-family: "Inter", Arial, Helvetica, sans-serif; }
 html[lang="ta"] body { font-family: "Noto Sans Tamil", "Inter", Arial, sans-serif; line-height: 1.72; }
-html[lang="hi"] body { font-family: "Noto Sans Devanagari", "Inter", Arial, sans-serif; line-height: 1.72; }
+html[lang="hi"] body,
+html[lang="mr"] body,
+html[lang="sa"] body { font-family: "Noto Sans Devanagari", "Inter", Arial, sans-serif; line-height: 1.72; }
+html[lang="bn"] body { font-family: "Noto Sans Bengali", "Inter", Arial, sans-serif; line-height: 1.72; }
+html[lang="gu"] body { font-family: "Noto Sans Gujarati", "Inter", Arial, sans-serif; line-height: 1.72; }
+html[lang="pa"] body { font-family: "Noto Sans Gurmukhi", "Inter", Arial, sans-serif; line-height: 1.72; }
+html[lang="or"] body { font-family: "Noto Sans Oriya", "Inter", Arial, sans-serif; line-height: 1.74; }
 html[lang="te"] body { font-family: "Noto Sans Telugu", "Inter", Arial, sans-serif; line-height: 1.74; }
 html[lang="ml"] body { font-family: "Noto Sans Malayalam", "Inter", Arial, sans-serif; line-height: 1.76; }
 html[lang="kn"] body { font-family: "Noto Sans Kannada", "Inter", Arial, sans-serif; line-height: 1.74; }
+html[lang="zh"] body { font-family: "Noto Sans SC", "Inter", Arial, sans-serif; line-height: 1.7; }
+html[lang="ja"] body { font-family: "Noto Sans JP", "Inter", Arial, sans-serif; line-height: 1.72; }
+html[lang="ar"] body { font-family: "Noto Sans Arabic", "Inter", Arial, sans-serif; line-height: 1.75; }
 
 /* Safe wrapping so longer translated strings never break layout */
 html[lang]:not([lang="en"]) h1,
@@ -37,6 +49,12 @@ html[lang]:not([lang="en"]) .hiw-desc {
   font-size: 0.88rem;
 }
 
+/* Ensure header and open language dropdown stay above hero and sections */
+.header,
+.legal-header {
+  z-index: 200;
+}
+
 /* ===== Amazon-Inspired Language Selector ===== */
 .lang-slot {
   display: inline-flex;
@@ -47,7 +65,7 @@ html[lang]:not([lang="en"]) .hiw-desc {
 .lang-switcher {
   position: relative;
   display: inline-block;
-  font-family: "Inter", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Malayalam", "Noto Sans Kannada", Arial, sans-serif;
+  font-family: "Inter", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Telugu", "Noto Sans Malayalam", "Noto Sans Kannada", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans JP", Arial, sans-serif;
   z-index: 120;
 }
 
@@ -125,13 +143,17 @@ html[lang]:not([lang="en"]) .hiw-desc {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
+  width: min(240px, calc(100vw - 24px));
   min-width: 220px;
+  max-height: min(68vh, 390px);
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
   color: #111827;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-  padding: 8px 0;
+  padding: 8px 0 6px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px) scale(0.98);
@@ -151,6 +173,7 @@ html[lang]:not([lang="en"]) .hiw-desc {
   border-left: 1px solid #d1d5db;
   border-top: 1px solid #d1d5db;
   transform: rotate(45deg);
+  pointer-events: none;
 }
 
 .lang-switcher.open .lang-menu {
@@ -160,6 +183,7 @@ html[lang]:not([lang="en"]) .hiw-desc {
 }
 
 .lang-menu-head {
+  flex-shrink: 0;
   padding: 6px 14px 8px;
   font-size: 0.72rem;
   font-weight: 700;
@@ -168,6 +192,34 @@ html[lang]:not([lang="en"]) .hiw-desc {
   color: #64748b;
   border-bottom: 1px solid #e5e7eb;
   margin-bottom: 4px;
+}
+
+.lang-menu-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: min(56vh, 330px);
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+.lang-menu-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.lang-menu-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 0 0 8px 0;
+}
+
+.lang-menu-list::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+
+.lang-menu-list::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
 }
 
 .lang-option {
@@ -248,11 +300,81 @@ html[lang]:not([lang="en"]) .hiw-desc {
   margin: 4px 14px;
 }
 
+/* RTL (Arabic) support */
+html[dir="rtl"] .lang-menu {
+  right: auto;
+  left: 0;
+  transform-origin: top left;
+}
+html[dir="rtl"] .lang-menu::before {
+  right: auto;
+  left: 22px;
+}
+html[dir="rtl"] .lang-option {
+  text-align: right;
+}
+html[dir="rtl"] .two-col h2,
+html[dir="rtl"] .care-band h2 {
+  text-align: right;
+}
+html[dir="rtl"] .side-slogan.left {
+  text-align: left;
+  padding-right: 0;
+  padding-left: 16px;
+  border-right: none;
+  border-left: 3px solid #f5b400;
+}
+html[dir="rtl"] .side-slogan.right {
+  text-align: right;
+  padding-left: 0;
+  padding-right: 16px;
+  border-left: none;
+  border-right: 3px solid #f5b400;
+}
+html[dir="rtl"] #contact .contact-meta-label {
+  margin-right: 0;
+  margin-left: 6px;
+}
+html[dir="rtl"] .footer a:hover {
+  transform: translateX(-3px);
+}
+html[dir="rtl"] .contact-card-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .contact-phones,
+html[dir="rtl"] .contact-phones a {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] #contact .contact-meta-label {
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .lang-menu-list::-webkit-scrollbar-track {
+  border-radius: 0 0 0 8px;
+}
+html[dir="rtl"] .call-icon,
+html[dir="rtl"] .foot-icon {
+  margin-right: 0;
+  margin-left: 0.45em;
+}
+html[dir="rtl"] .about-text li {
+  padding: 7px 32px 7px 0;
+}
+html[dir="rtl"] .about-text li::before {
+  left: auto;
+  right: 0;
+}
+
 /* Mobile adjustments */
 @media (max-width: 800px) {
   .lang-slot {
     margin-left: auto;
     margin-right: 10px;
+  }
+  html[dir="rtl"] .lang-slot {
+    margin-left: 10px;
+    margin-right: auto;
   }
   .lang-trigger {
     padding: 5px 8px;
@@ -261,7 +383,20 @@ html[lang]:not([lang="en"]) .hiw-desc {
   }
   .lang-menu {
     right: -6px;
+    width: min(230px, calc(100vw - 20px));
     min-width: 205px;
+    max-height: min(62vh, 330px);
+  }
+  .lang-menu-list {
+    max-height: min(50vh, 275px);
+  }
+  html[dir="rtl"] .lang-menu {
+    right: auto;
+    left: -6px;
+  }
+  html[dir="rtl"] .two-col h2,
+  html[dir="rtl"] .care-band h2 {
+    text-align: center;
   }
 }
 
