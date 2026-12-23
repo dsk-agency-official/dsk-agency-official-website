@@ -347,22 +347,76 @@ menu.querySelectorAll("a").forEach(function (link) {
   });
 });
 
-// ================= OPEN / CLOSED STATUS =================
-function checkShopStatus() {
-  const hour = new Date().getHours();         // current hour on the visitor's device
-  const status = document.getElementById("openStatus");
-
-  if (hour >= OPEN_HOUR && hour < CLOSE_HOUR) {
-    status.textContent = trKey("statusOpen", "🟢 Shop is Open now");
-    status.className = "status open";
-  } else {
-    status.textContent = trKey("statusClosed", "🔴 Shop is Closed now, but 24 x 7 customer care is available");
-    status.className = "status closed";
+// ================= OPEN / CLOSED STATUS (Asia/Kolkata IST) =================
+function getIstTime24(dateInput) {
+  const now = dateInput instanceof Date ? dateInput : new Date();
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(now);
+    const hourPart = parts.find(function (p) { return p.type === "hour"; });
+    const minPart = parts.find(function (p) { return p.type === "minute"; });
+    const hour = Number(hourPart ? hourPart.value : 0) % 24;
+    const minute = Number(minPart ? minPart.value : 0);
+    return { hour: hour, minute: minute };
+  } catch (e) {
+    // Fallback IST (UTC+05:30) calculation for older browsers
+    const istMs = now.getTime() + (330 + now.getTimezoneOffset()) * 60000;
+    const istDate = new Date(istMs);
+    return { hour: istDate.getHours(), minute: istDate.getMinutes() };
   }
 }
-checkShopStatus();
 
-document.getElementById("hoursText").textContent = trKey("hoursText", "9:00 AM - 8:00 PM");
+function checkShopStatus(dateInput) {
+  const status = document.getElementById("openStatus");
+  if (!status) return;
+
+  const ist = getIstTime24(dateInput);
+  const totalMinutes = ist.hour * 60 + ist.minute;
+  const openMinutes = OPEN_HOUR * 60;   // 09:00 = 540
+  const closeMinutes = CLOSE_HOUR * 60; // 20:00 = 1200
+  const isOpen = totalMinutes >= openMinutes && totalMinutes < closeMinutes;
+
+  const shopIcon =
+    '<svg class="status-shop-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 9l1.5-5h15L21 9"/>' +
+      '<path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/>' +
+      '<path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>' +
+      '<path d="M9 20v-6h6v6"/>' +
+    '</svg>';
+
+  if (isOpen) {
+    status.className = "status open";
+    status.innerHTML =
+      '<span class="status-dot" aria-hidden="true"></span>' +
+      shopIcon +
+      '<span class="status-text">' +
+        '<span class="status-main">SHOP IS OPEN NOW</span>' +
+        '<span class="status-sub">Open: 9:00 AM \u2013 8:00 PM</span>' +
+      '</span>';
+  } else {
+    status.className = "status closed";
+    status.innerHTML =
+      '<span class="status-dot" aria-hidden="true"></span>' +
+      shopIcon +
+      '<span class="status-text">' +
+        '<span class="status-main">SHOP IS CLOSED NOW</span>' +
+        '<span class="status-sub">Opens Tomorrow at 9:00 AM</span>' +
+      '</span>';
+  }
+}
+
+// Run immediately on load, then refresh automatically every 30 seconds
+checkShopStatus();
+setInterval(checkShopStatus, 30000);
+
+const hoursTextEl = document.getElementById("hoursText");
+if (hoursTextEl) {
+  hoursTextEl.textContent = trKey("hoursText", "9:00 AM - 8:00 PM");
+}
 
 // Re-render all dynamic sections when user changes language
 window.addEventListener("dsk:langchange", function () {
@@ -374,7 +428,10 @@ window.addEventListener("dsk:langchange", function () {
   renderAllLists();
   renderPlaces();
   checkShopStatus();
-  document.getElementById("hoursText").textContent = trKey("hoursText", "9:00 AM - 8:00 PM");
+  const hEl = document.getElementById("hoursText");
+  if (hEl) {
+    hEl.textContent = trKey("hoursText", "9:00 AM - 8:00 PM");
+  }
 });
 
 // // ================= ENQUIRY FORM -> WHATSAPP =================
